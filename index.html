@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+                background-color: rgb(118, 206, 91);
+            }
+            h1 {
+                color: rgb(255, 0, 0);
+            }
+            p {
+                color: rgb(0, 0, 255);
+            }
+            button {
+                background-color: rgb(255, 255, 0);
+            }
+            input {
+                background-color: rgb(255, 0, 255);
+            }
+            /* dark class to support g      oDark() button */
+            .dark {
+                background-color: #000000 !important;
+                color: #ffffff;
+            }
+
+        </style>
+        <title>events</title>
+
+    </head>
+    <body>
+        <h1>Events</h1>
+        <p>my friend hid in a old house</p>
+
+        <button onclick="scream()">start if you dare</button>
+        <br>
+         <input type="text" id="myTextBox" oninput="document.body.style.backgroundColor = 'rgb(0, 0, 0)'">
+         <br>
+         <button onclick="goDark()">start</button>
+         <button onclick="finished()">tell me what happened</button>
+    <!-- placeholder for story text; finished() will update this -->
+    <p id="story"></p>
+         <script>
+            function scream() {
+                var personname = document.getElementById("myTextBox").value;
+                alert("I told you " + personname + " to not come here!");
+                document.body.style.backgroundColor = 'rgb(0, 0, 0)';
+            }
+            function goDark() {
+                document.body.className = 'dark';
+                
+            }
+            function finished() {
+                var el = document.getElementById("story");
+
+                    el.textContent = "my friend was never seen again";
+            }
+           
+            </script>
+
+    </body>
+</html>
